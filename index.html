@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QAMIRI — Mercados de Bolivia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <div class="logo">
+    QAMIRI
+    <small>Mercados de Bolivia</small>
+  </div>
+  <button class="refresh-btn" id="refreshBtn">⟳</button>
+</header>
+
+<!-- MENÚ LATERAL -->
+<aside class="side-panel" id="sidePanel">
+  <div class="menu-header">QAMIRI</div>
+  <nav>
+    <a href="#mercado">💵 Mercado Cambiario</a>
+    <a href="#conversor">💱 Conversor</a>
+    <a href="#historial">📈 Historial</a>
+  </nav>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- CONTENIDO -->
+<main class="content">
+
+  <!-- SECCIÓN MERCADO CAMBIARIO -->
+  <section id="mercado">
+    <h2 class="section-title">Mercado Cambiario</h2>
+
+    <div class="card">
+      <div class="card-header">
+        💵 USD / BOB
+        <span class="badge">Banco Central de Bolivia</span>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-box">
+          <span class="price-label">T/C Oficial</span>
+          <span class="price-value" id="tcoVal">--</span>
+          <span class="price-unit">Bs</span>
+        </div>
+        <div class="price-box">
+          <span class="price-label">Compra Ref.</span>
+          <span class="price-value" id="compraVal">--</span>
+          <span class="price-unit">Bs</span>
+        </div>
+        <div class="price-box">
+          <span class="price-label">Venta Ref.</span>
+          <span class="price-value" id="ventaVal">--</span>
+          <span class="price-unit">Bs</span>
+        </div>
+      </div>
+
+      <div id="variation" class="variation">Cargando...</div>
+
+      <!-- BOTONES SERIES -->
+      <div id="seriesBtns" class="series-btns"></div>
+
+      <!-- BOTONES DE PERIODO -->
+      <div id="periodoBtns" class="periodo-btns"></div>
+
+      <!-- GRÁFICO -->
+      <div class="chart-wrapper">
+        <canvas id="chart"></canvas>
+        <!-- TOOLTIP -->
+        <div id="chartTooltip" class="chart-tooltip"></div>
+      </div>
+
+      <div class="chart-legend">
+        <span class="legend-tco">— T/C Oficial</span>
+        <span class="legend-compra">— Compra Ref.</span>
+        <span class="legend-venta">— Venta Ref.</span>
+      </div>
+
+      <div class="time">Actualizado: <span id="time">--</span></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CONVERSOR -->
+  <section id="conversor">
+    <h2 class="section-title">Conversor</h2>
+    <div class="card">
+      <div class="card-header">💱 USD ↔ BOB</div>
+      <div class="conversor">
+        <div class="conv-row">
+          <label>Monto</label>
+          <input type="number" id="convMonto" placeholder="0.00" min="0" />
+        </div>
+        <div class="conv-row">
+          <label>De</label>
+          <select id="convDe">
+            <option value="usd">USD — Dólar</option>
+            <option value="bob">BOB — Boliviano</option>
+          </select>
+        </div>
+        <div class="conv-row">
+          <label>Usando</label>
+          <select id="convTipo">
+            <option value="tco">T/C Oficial</option>
+            <option value="compra">Compra Referencial</option>
+            <option value="venta">Venta Referencial</option>
+          </select>
+        </div>
+        <button id="convBtn">Convertir</button>
+        <div class="conv-result" id="convResult">--</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN HISTORIAL -->
+<section id="historial">
+  <h2 class="section-title">Historial</h2>
+  <div class="card">
+    <div class="card-header">📈 Registro de Precios</div>
+    <div class="table-wrapper">
+      <table id="tablaHistorial">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>T/C Oficial</th>
+            <th>Compra</th>
+            <th>Venta</th>
+          </tr>
+        </thead>
+        <tbody id="tablaBody">
+          <tr><td colspan="4" class="tabla-loading">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
